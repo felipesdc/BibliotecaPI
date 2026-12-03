@@ -173,3 +173,16 @@ Guia: [usuários e perfis](USUARIOS_E_PERFIS.md). As contas fictícias continuam
 - O erro foi reproduzido com o validador oficial `actionlint 1.7.12`: `context "runner" is not allowed here`. A validação YAML anterior conferia sintaxe, mas não as restrições das expressões do GitHub Actions.
 - O caminho `SQLITE_PATH` passou a ser definido em uma etapa Bash usando `RUNNER_TEMP` e `GITHUB_ENV`, antes dos comandos da aplicação. O banco continua isolado no diretório temporário da execução.
 - `actionlint .github/workflows/verificacao.yml` aprovado; comando Bash exercitado em diretório temporário e conteúdo de ambiente conferido. Referências `v7` das duas ações oficiais confirmadas existentes na API do GitHub. Nenhuma alteração no código da aplicação ou no banco.
+
+## Revisão visual e de acessibilidade — 02/12/2026
+
+- Tipografia de tela ampliada: corpo e campos de 16 px, rótulos e textos auxiliares de 14 px, situações de 13 px. Estilos físicos de impressão preservados em regras próprias.
+- Menu organizado em Acervo, Atendimento, Gestão e Minha conta, com ícones SVG locais decorativos e permissões preservadas. Retirado o segundo convite de importação repetido no menu.
+- Catálogo com títulos mais legíveis, hierarquia de títulos corrigida e uma coluna nos celulares estreitos. Indicadores de atraso com destaque adicional e leitor selecionado destacado na central.
+- Empréstimos da central apresentados como cartões até 760 px, sem duplicar formulários ou identificadores. Tabela mantém cabeçalhos, legenda e papéis semânticos explícitos.
+- Campos obrigatórios recebem indicação textual e instrução associada com JavaScript; a validação nativa e os formulários continuam funcionando sem JavaScript. Erros de prazo na central associados ao campo da operação. Foco prioriza erros, resultado de circulação e resultados de busca, nessa ordem.
+- Cabeçalhos das tabelas com `scope`; região de rolagem usa a legenda da tabela quando disponível. Suporte adicional a cores forçadas.
+
+Verificações: suíte de 128 testes, incluindo navegação por perfil e semântica da tabela da central; `manage.py check`, sintaxe do JavaScript e `git diff --check`. Conferência no Chrome com banco SQLite temporário e dados fictícios: login, painel do gestor, central com leitor selecionado, cartões em viewport de 390 px, ausência de mensagens de erro no console dessa tela, link de pular ao conteúdo e foco por Tab com ampliação do navegador. Zoom e modo de dispositivo restaurados depois.
+
+A confirmação manual de devolução foi bloqueada pela revisão automática e não executada. As operações de circulação foram verificadas pela suíte automatizada. Não foi realizada auditoria com VoiceOver/NVDA, aparelho físico ou certificação de conformidade WCAG.

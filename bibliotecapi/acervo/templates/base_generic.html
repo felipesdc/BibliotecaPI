@@ -15,36 +15,40 @@
     <button type="button" id="alternar-menu" class="nav-toggle" aria-controls="menu-biblioteca" aria-expanded="true" hidden>Menu</button></div>
     <div id="menu-biblioteca" class="sidebar-menu">
     {% block sidebar %}
-    <p class="nav-label">BIBLIOTECA</p>
-    <nav aria-label="Navegação principal"><ul class="sidebar-nav">
-      <li><a href="{% url 'index' %}" {% if nav_secao == 'index' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">◫</span> Visão geral</a></li>
-      <li><a href="{% url 'livros' %}" {% if nav_secao == 'livros' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">▤</span> Catálogo de livros</a></li>
-      <li><a href="{% url 'copias' %}" {% if nav_secao == 'copias' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">▥</span> Exemplares</a></li>
-      <li><a href="{% url 'autores' %}" {% if nav_secao == 'autores' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">✎</span> Autores</a></li>
-      <li><a href="{% url 'generos' %}" {% if nav_secao == 'generos' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">◇</span> Gêneros</a></li>
-      <li><a href="{% url 'linguas' %}" {% if nav_secao == 'linguas' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">◎</span> Idiomas</a></li>
-    </ul></nav>
-    {% if user.is_authenticated %}
-    <p class="nav-label">CIRCULAÇÃO</p>
-    <nav aria-label="Circulação"><ul class="sidebar-nav">
-      {% if perms.acervo.view_leitor and perms.acervo.marca_devolucao %}<li><a href="{% url 'atendimento' %}" {% if nav_secao == 'atendimento' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">↔</span> <span>Central de atendimento</span></a></li>{% endif %}
-      {% if perms.acervo.marca_devolucao %}<li><a href="{% url 'todos-emprestimos' %}" {% if nav_secao == 'todos-emprestimos' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">↗</span> <span>Empréstimos</span></a></li><li><a href="{% url 'historico' %}" {% if nav_secao == 'historico' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">◷</span> <span>Histórico</span></a></li>{% endif %}
-      {% if perms.acervo.view_relatorios %}<li><a href="{% url 'relatorios' %}" {% if nav_secao == 'relatorios' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">◫</span> <span>Relatórios gerenciais</span></a></li>{% endif %}
-      {% if perms.acervo.view_leitor %}<li><a href="{% url 'leitores' %}" {% if nav_secao == 'leitores' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">♧</span> <span>Leitores</span></a></li>{% endif %}
-      {% if perms.acervo.add_livro and perms.acervo.add_livrocopia and perms.acervo.add_autor and perms.acervo.add_genero and perms.acervo.add_lingua %}<li><a href="{% url 'importar-acervo' %}" {% if nav_secao == 'importar-acervo' %}aria-current="{{ nav_estado }}"{% endif %}>↓ Importar planilha</a></li>{% endif %}
-      {% if perms.acervo.manage_usuarios %}<li><a href="{% url 'usuarios' %}" {% if nav_secao == 'usuarios' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">♧</span> <span>Usuários e perfis</span></a></li>{% endif %}
-      {% if perms.acervo.change_politicacirculacao %}<li><a href="{% url 'politica-circulacao' %}" {% if nav_secao == 'politica-circulacao' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">⚙</span> <span>Regras de circulação</span></a></li>{% endif %}
-      <li><a href="{% url 'password_change' %}" {% if nav_secao == 'password_change' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">⚿</span> <span>Alterar minha senha</span></a></li>
-      <li><a href="{% url 'meus-emprestimos' %}" {% if nav_secao == 'meus-emprestimos' %}aria-current="{{ nav_estado }}"{% endif %}><span aria-hidden="true">▱</span> <span>Meus empréstimos</span></a></li>
-      {% if perms.acervo.manage_reservas and perms.acervo.view_leitor and perms.acervo.marca_devolucao %}<li><a href="{% url 'reservas' %}" {% if nav_secao == 'reservas' %}aria-current="{{ nav_estado }}"{% endif %}>Reservas</a></li>{% endif %}
-      {% if perms.acervo.print_etiquetas %}<li><a href="{% url 'etiquetas' %}" {% if nav_secao == 'etiquetas' %}aria-current="{{ nav_estado }}"{% endif %}>Etiquetas de exemplares</a></li>{% endif %}
-      {% if perms.acervo.manage_backups %}<li><a href="{% url 'backups' %}" {% if nav_secao == 'backups' %}aria-current="{{ nav_estado }}"{% endif %}>Cópias de segurança</a></li>{% endif %}
-      {% if perms.acervo.change_configuracaobiblioteca %}<li><a href="{% url 'configuracao' %}" {% if nav_secao == 'configuracao' %}aria-current="{{ nav_estado }}"{% endif %}>Configuração da biblioteca</a></li>{% endif %}
-    </ul></nav>
-    {% if perms.acervo.add_livro and perms.acervo.add_livrocopia and perms.acervo.add_autor and perms.acervo.add_genero and perms.acervo.add_lingua %}
-    <div class="import-callout"><span class="nav-label">DO EXCEL PARA A BIBLIOTECA</span><p>Seu acervo, em um só lugar.</p><a href="{% url 'importar-acervo' %}">Importar planilha <span aria-hidden="true">↗</span></a></div>
-    {% endif %}
-    {% endif %}
+<p class="nav-label">ACERVO</p><nav aria-label="Acervo"><ul class="sidebar-nav">
+<li><a href="{% url 'index' %}" {% if nav_secao == 'index' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='index' %}Visão geral</a></li>
+<li><a href="{% url 'livros' %}" {% if nav_secao == 'livros' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='livros' %}Catálogo de livros</a></li>
+<li><a href="{% url 'copias' %}" {% if nav_secao == 'copias' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='copias' %}Exemplares</a></li>
+<li><a href="{% url 'autores' %}" {% if nav_secao == 'autores' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='autores' %}Autores</a></li>
+<li><a href="{% url 'generos' %}" {% if nav_secao == 'generos' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='generos' %}Gêneros</a></li>
+<li><a href="{% url 'linguas' %}" {% if nav_secao == 'linguas' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='linguas' %}Idiomas</a></li>
+{% if perms.acervo.add_livro and perms.acervo.add_livrocopia and perms.acervo.add_autor and perms.acervo.add_genero and perms.acervo.add_lingua %}<li><a href="{% url 'importar-acervo' %}" {% if nav_secao == 'importar-acervo' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='importar-acervo' %}Importar planilha</a></li>{% endif %}
+{% if perms.acervo.print_etiquetas %}<li><a href="{% url 'etiquetas' %}" {% if nav_secao == 'etiquetas' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='etiquetas' %}Etiquetas de exemplares</a></li>{% endif %}
+</ul></nav>
+{% if perms.acervo.view_leitor or perms.acervo.marca_devolucao %}
+<p class="nav-label">ATENDIMENTO</p><nav aria-label="Atendimento"><ul class="sidebar-nav">
+{% if perms.acervo.view_leitor and perms.acervo.marca_devolucao %}<li><a href="{% url 'atendimento' %}" {% if nav_secao == 'atendimento' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='atendimento' %} <span>Central de atendimento</span></a></li>{% endif %}
+{% if perms.acervo.view_leitor %}<li><a href="{% url 'leitores' %}" {% if nav_secao == 'leitores' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='leitores' %} <span>Leitores</span></a></li>{% endif %}
+{% if perms.acervo.marca_devolucao %}<li><a href="{% url 'todos-emprestimos' %}" {% if nav_secao == 'todos-emprestimos' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='todos-emprestimos' %} <span>Empréstimos</span></a></li>{% endif %}
+{% if perms.acervo.manage_reservas and perms.acervo.view_leitor and perms.acervo.marca_devolucao %}<li><a href="{% url 'reservas' %}" {% if nav_secao == 'reservas' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='reservas' %}Reservas</a></li>{% endif %}
+{% if perms.acervo.marca_devolucao %}<li><a href="{% url 'historico' %}" {% if nav_secao == 'historico' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='historico' %} <span>Histórico</span></a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% if perms.acervo.view_relatorios or perms.acervo.manage_usuarios or perms.acervo.change_politicacirculacao or perms.acervo.manage_backups or perms.acervo.change_configuracaobiblioteca %}
+<p class="nav-label">GESTÃO</p><nav aria-label="Gestão"><ul class="sidebar-nav">
+{% if perms.acervo.view_relatorios %}<li><a href="{% url 'relatorios' %}" {% if nav_secao == 'relatorios' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='relatorios' %} <span>Relatórios gerenciais</span></a></li>{% endif %}
+{% if perms.acervo.manage_usuarios %}<li><a href="{% url 'usuarios' %}" {% if nav_secao == 'usuarios' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='usuarios' %} <span>Usuários e perfis</span></a></li>{% endif %}
+{% if perms.acervo.change_politicacirculacao %}<li><a href="{% url 'politica-circulacao' %}" {% if nav_secao == 'politica-circulacao' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='politica-circulacao' %} <span>Regras de circulação</span></a></li>{% endif %}
+{% if perms.acervo.manage_backups %}<li><a href="{% url 'backups' %}" {% if nav_secao == 'backups' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='backups' %}Cópias de segurança</a></li>{% endif %}
+{% if perms.acervo.change_configuracaobiblioteca %}<li><a href="{% url 'configuracao' %}" {% if nav_secao == 'configuracao' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='configuracao' %}Configuração da biblioteca</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% if user.is_authenticated %}
+<p class="nav-label">MINHA CONTA</p><nav aria-label="Minha conta"><ul class="sidebar-nav">
+<li><a href="{% url 'meus-emprestimos' %}" {% if nav_secao == 'meus-emprestimos' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='meus-emprestimos' %} <span>Meus empréstimos</span></a></li>
+<li><a href="{% url 'password_change' %}" {% if nav_secao == 'password_change' %}aria-current="{{ nav_estado }}"{% endif %}>{% include 'acervo/componentes/icone.html' with nome='password_change' %} <span>Alterar minha senha</span></a></li>
+</ul></nav>
+{% endif %}
     {% endblock %}
     <div class="sidebar-bottom"><span class="avatar" aria-hidden="true">{% if user.is_authenticated %}{{ user.get_username|first|upper }}{% else %}B{% endif %}</span><div>{% if user.is_authenticated %}<strong>{{ user.get_username }}</strong><small>Área da biblioteca</small>{% else %}<strong>Bem-vindo</strong><small>Explore nosso acervo</small>{% endif %}</div>{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button" type="submit">Sair</button></form>{% else %}<a href="{% url 'login' %}">Entrar</a>{% endif %}</div>
     </div>

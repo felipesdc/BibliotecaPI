@@ -98,3 +98,25 @@ class NavegacaoTests(TestCase):
         r = self.client.get(reverse('login'))
         self.assertContains(r, 'Acesso à biblioteca · BibliotecaPI')
         self.assertEqual(self.ativos(r), [])
+
+    def test_grupos_do_menu_respeitam_o_perfil(self):
+        r = self.client.get(reverse('index'))
+        for nome in ['Acervo', 'Atendimento', 'Gestão', 'Minha conta']:
+            self.assertContains(r, f'<nav aria-label="{nome}">')
+        self.client.force_login(self.consulta)
+        r = self.client.get(reverse('livros'))
+        self.assertNotContains(r, '<nav aria-label="Gestão">')
+        self.assertNotContains(r, '<nav aria-label="Atendimento">')
+        self.assertContains(r, '<nav aria-label="Minha conta">')
+        self.client.logout()
+        self.assertNotContains(self.client.get(reverse('livros')), '<nav aria-label="Minha conta">')
+
+    def test_tabela_responsiva_preserva_semantica_e_formularios(self):
+        r = self.client.get(reverse('atendimento'), {'leitor': self.leitor.pk})
+        self.assertContains(r, '<caption>Empréstimos em aberto do leitor selecionado</caption>', html=True)
+        itens = Elementos(r.content.decode()).itens
+        self.assertTrue(any(tag == 'table' and attrs.get('role') == 'table' for tag, attrs in itens))
+        cabecalhos = [attrs for tag, attrs in itens if tag == 'th']
+        self.assertEqual(len(cabecalhos), 4)
+        self.assertTrue(all(attrs.get('scope') == 'col' for attrs in cabecalhos))
+        self.assertTrue(any('selected-reader' in attrs.get('class', '') for _, attrs in itens))

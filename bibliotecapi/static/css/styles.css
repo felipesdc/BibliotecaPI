@@ -24,3 +24,57 @@
 .exemplar-label p{max-height:7mm}.label-code{font-size:8.5pt}@media print{.printing-labels .demo-banner,.printing-labels .notice,.printing-labels .pagination{display:none!important}}
 
 .brand{min-width:0}.brand-mark{flex-shrink:0}.brand>span:last-child{min-width:0;overflow-wrap:anywhere}button:disabled{cursor:not-allowed;opacity:.6}
+
+/* Leitura, hierarquia e adaptação das operações de balcão. */
+@media screen {
+ body{font-size:16px;line-height:1.65}
+ small,.helptext,.report-note,.metric small,.book-info p,.page-heading p,.notice,.report-context,.access-roles p{font-size:14px}
+ .nav-label,.eyebrow,.metric-label,th,dt,.toolbar label,.toolbar>div label,.mapping label,form p label,.operation-result-details dt{font-size:14px}
+ .brand small,.sidebar-bottom small,.topbar-tag,.page-footer{font-size:12px}
+ .btn,input[type=submit],button[type=submit]:not(.text-button):not(.topbar button),.btn.small,.pagination,.steps,.report-downloads,.state-summary>div{font-size:14px}
+ input,select,textarea,.topbar input,table{font-size:16px}
+ .badge{font-size:13px;line-height:1.5;padding:4px 9px;font-weight:600;white-space:normal}
+ .book-info h2,.book-info h3{font:600 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;margin-bottom:8px}
+ .book-info{padding:20px}.book-cover{height:170px}.book-card{min-width:0}
+ .sidebar-nav a,.sidebar-nav a>span:first-child,.sidebar-nav a>span:not(:first-child){font-size:14px;line-height:1.5}
+ .sidebar-nav a{gap:10px}.nav-icon{width:20px;height:20px;flex:0 0 20px;align-self:center}
+ .sidebar-menu .nav-label{margin:24px 0 8px;letter-spacing:.08em;font-size:12px}
+ .sidebar-menu nav:first-of-type{margin-top:0}.sidebar-bottom{margin-top:24px}
+ .selected-reader{border-left:4px solid var(--green);background:#f0f5ef;padding:16px;margin-top:20px;border-radius:6px}
+ .selected-reader hr{display:none}.selected-reader h3{font-size:21px}.selected-reader p:last-child{margin-bottom:0}
+ .atendimento-resultados>li{padding:20px 0}.atendimento-operacao{margin-top:14px}
+ .toolbar{gap:16px}.toolbar label{line-height:1.5}.form-instructions{color:var(--muted);font-size:14px;margin-bottom:16px}
+ main a:not(.btn):not(.book-cover){text-underline-offset:3px}
+ .helptext a,.notice a,.book-info h2 a,td a,dd a{ text-decoration:underline }
+ .atendimento-resultados:focus{outline:3px solid #075fa5;outline-offset:5px}
+ .metric{border-top:3px solid #93ad9e}.metric:has(.text-danger){border-top-color:#a43425}
+ .metrics{align-items:stretch}.metric small{display:block;margin-top:8px}
+ .page-heading,.section-heading{gap:20px}.panel{margin-bottom:24px}
+ .btn.secondary,button.secondary{border:1px solid #7b8b80}
+ input[type=checkbox],input[type=radio]{min-width:20px;min-height:20px}
+ .checkbox{min-height:44px;display:flex;align-items:center;gap:10px}
+}
+@media screen and (max-width:760px){
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book-info{padding:16px}.book-cover{height:130px}
+ .sidebar-menu .nav-label{margin-left:10px}.sidebar-menu nav{display:block}
+ .atendimento-operacao{display:flex;flex-direction:column;align-items:stretch}.atendimento-operacao label{min-width:0;width:100%}
+ .atendimento-operacao button{width:100%;overflow-wrap:anywhere}
+ .loan-cards{overflow:visible;border:0;background:transparent}.loan-cards table{display:block}
+ .loan-cards caption{display:block;padding:0 0 16px}
+ .loan-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .loan-cards tbody{display:grid;gap:20px}.loan-cards tr{display:block;border:1px solid #a9b8ae;border-radius:8px;padding:16px;background:white}
+ .loan-cards td{display:block;padding:10px 0;border:0;min-width:0}
+ .loan-cards td[data-label]::before{content:attr(data-label);display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+ .loan-cards td form{display:flex;width:100%}.loan-cards td button{width:100%;white-space:normal}
+ .form-actions{align-items:stretch}.form-actions .btn{white-space:normal;text-align:center}
+}
+@media screen and (max-width:420px){.book-grid{grid-template-columns:1fr}.book-cover{height:140px}.metrics{grid-template-columns:1fr}.sidebar-heading .brand{font-size:19px}}
+@media(forced-colors:active){.badge,.notice,.selected-reader{border:1px solid CanvasText}.sidebar-nav a[aria-current]{border-left:3px solid Highlight}.nav-icon{stroke:CanvasText}}
+
+.form-instructions{flex-basis:100%;width:100%;margin:0 0 12px}.required-label{font-weight:400}.operation-result:focus{outline:3px solid #075fa5;outline-offset:3px}
+@media screen{
+ .btn.secondary,button[type=submit].secondary{background:#fff;color:var(--green);border:1px solid #7b8b80}
+ .btn.secondary:hover,button[type=submit].secondary:hover{background:#edf3ee;color:var(--green)}
+ .loan-cards td[data-label]::before{content:none}
+}
+@media screen and (max-width:760px){.loan-cards td[data-label]::before{content:attr(data-label)}}
